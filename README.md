@@ -50,7 +50,7 @@ The Python model never executes commands. Its output is one input to Go's detect
 System diagram
 The primary telemetry path is server agent → authenticated gRPC stream → board ingestion → local store and analysis → server dashboard. External probes add independent evidence; they do not replace server-level observability.
  USER'S LINUX SERVER                                      ARDUINO UNO Q 4 GB
- ┌────────────────────────────┐             outbound      ┌──────────────────────────────┐
+ ┌────────────────────────────┐             outbound     ┌──────────────────────────────┐
  │ opsis-agent (Go)           │  mTLS gRPC  stream        │ opsisd (Go)                  │
  │ - host sampler (~5 s)      ├──────────────────────────>│ - pairing + ingestion        │
  │ - nginx log tail/parse     │                           │ - SQLite WAL + rollups       │
